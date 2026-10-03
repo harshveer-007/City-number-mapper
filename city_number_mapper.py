@@ -1,57 +1,65 @@
-import json
-
 cities = {}
-cities_2 = {}
 
-def user_input(a): 
-    if isinstance(a, str):
-       a = type_check(a) 
+# usin takes user input
 
-def type_check(b):
-    if b.isdigit():
-        b = int(b)
-        display(b)
-        return b
-    elif b.isalnum():
+def usin():
+    in_put = input("Enter a number: ").strip()
+    return in_put
+
+# loop ofcourse loops the code
+
+def loop():
+    while True:
+        a = usin()
+        if a != "0":
+            usin_chty(a)
+        else:
+            print("Run Terminated!")
+            break
+
+def usin_chty(b):
+    if isinstance(b, str) and b.isdigit():
+        con_ty(b)
+    else:
         print("Error!")
 
-def display(c):
-    if c in cities:
-        print(cities[c] + " is registered and assigned the number " + str(c))
+def con_ty(c):
+        c = int(c)
+        display(c)
+
+def display(d):
+    if d in cities:
+        print(cities[d], "is registered and assigned the number", str(d))
     else:
-        print("No city is registered at this number: " + str(c) + "\nTo register your city, Please follow the below instructions: ")
-        city_check()
-        
-def city_check():
-    d = input("Enter a city to be registered: ").strip().title()
-    e = (max(cities.keys(), default = 0))
-    if e == len(cities):
-        if d.isalpha():
-            cities[e + 1] = d
-            print(cities)
-        else:
-            print("Error!")
+        print("No city is registered at this number:", str(d), "\nTo register your city, Please follow the below instructions.")
+        reg_city()          
 
-try:
-    with open("cities_mapping.json") as city_map:
-        cities = json.load(city_map)
-except:
-    with open("cities_mapping.json", "w") as city_map:
-        json.dump(cities, city_map) 
+def ask_city():
+    h = input("Enter a city to be registered: ").strip().title()
+    return h
 
-for o, p in cities.items():
-    if o.isdigit():
-        o = int(o)
-        cities_2[o] = p
+# Checks emptiness of cities and if it is not empty it registers city normally...
 
-cities = cities_2               
+def chemcities():
+    g = len(cities)
+    if g >= 0:
+        return g
 
-while True:
-    a = input("Enter a number: ").title().strip()  
-    if a != "0":
-        user_input(a)
-    else: 
-        print("Run Terminated!")
-        with open("cities_mapping.json", "w") as city_map:
-            json.dump(cities, city_map)
-        break
+def reg_city():
+    e = chemcities()
+    f = ask_city()
+    if cfdp(f) == False:
+        cities[e + 1] = f
+        print(cities)
+
+def cfdp(k):
+    try:
+        for i, j in cities.items():
+            if j == k:
+                print(f"The city {k} is already registered and assigned the number {i}")
+                break
+        return True if j == k else False 
+    except UnboundLocalError:
+        return False
+           
+loop()
