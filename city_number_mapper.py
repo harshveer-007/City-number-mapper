@@ -1,4 +1,13 @@
+import json
+
 cities = {}
+cities1 = {}
+
+def bcity():
+    global cities
+    with open("cities.json") as city:
+        cities = json.load(city)
+        loop()
 
 # usin takes user input
 
@@ -10,12 +19,22 @@ def usin():
 
 def loop():
     while True:
+        city_city()
         a = usin()
         if a != "0":
             usin_chty(a)
         else:
             print("Run Terminated!")
             break
+
+def city_city():
+    global cities
+    for key, value in cities.items():
+        if isinstance(key, str):
+            key = int(key)
+            cities1[key] = value
+
+    cities = cities1
 
 def usin_chty(b):
     if isinstance(b, str) and b.isdigit():
@@ -34,6 +53,14 @@ def display(d):
         print("No city is registered at this number:", str(d), "\nTo register your city, Please follow the below instructions.")
         reg_city()          
 
+def reg_city():
+    e = chemcities()
+    f = ask_city()
+    if cfdp(f) == False:
+        cities[e + 1] = f
+        print(cities)
+        store_city()
+
 def ask_city():
     h = input("Enter a city to be registered: ").strip().title()
     return h
@@ -45,13 +72,6 @@ def chemcities():
     if g >= 0:
         return g
 
-def reg_city():
-    e = chemcities()
-    f = ask_city()
-    if cfdp(f) == False:
-        cities[e + 1] = f
-        print(cities)
-
 def cfdp(k):
     try:
         for i, j in cities.items():
@@ -61,5 +81,9 @@ def cfdp(k):
         return True if j == k else False 
     except UnboundLocalError:
         return False
-           
-loop()
+
+def store_city():
+    with open("cities.json", "w") as city:
+        json.dump(cities, city)
+
+bcity()
