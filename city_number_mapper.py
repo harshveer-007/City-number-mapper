@@ -7,8 +7,31 @@ def bcity():
     global cities
     with open("cities.json") as city:
         cities = json.load(city)
-        loop()
+        ask_user()
 
+def ask_user():
+    print("What do you want to do?\n", "A. Start the program?\n", "B. To check the list of cities?\n", "C. Delete a city?")
+    choose = input("Select Your option: ").capitalize()
+    match choose:
+        case "A":
+            loop()
+        case "B":
+            print(cities)
+            ask_user()
+        case "C":
+            del_city()
+        case _:
+            print("Program stopped!")
+
+def del_city():
+    ctd = usin()
+    for key in cities.keys():
+        if key == ctd:
+            break
+    del cities[ctd]
+    store_city()
+    bcity()
+        
 # usin takes user input
 
 def usin():
@@ -24,8 +47,7 @@ def loop():
         if a != "0":
             usin_chty(a)
         else:
-            print("Run Terminated!")
-            break
+            ask_user()
 
 def city_city():
     global cities
