@@ -1,111 +1,41 @@
-import json
+def dic_cities():
+    cities = {}
+    return cities
 
-cities = {}
-cities1 = {}
-
-def bcity():
-    global cities
-    with open("cities.json") as city:
-        cities = json.load(city)
-        ask_user()
-
-def ask_user():
-    print("What do you want to do?\n", "A. Start the program?\n", "B. To check the list of cities?\n", "C. Delete a city?")
+# we want to ask the user for some options, depending on which opiton the user picks the code will run
+def main():
+    print("What would you like to do?\n", "A. Start the program?\n", "B. To check the list of cities?\n", "C. Delete a city?")
     choose = input("Select Your option: ").capitalize()
     match choose:
         case "A":
-            loop()
+            start_prg()
         case "B":
-            print(cities)
-            ask_user()
+            print_city()
         case "C":
             del_city()
-        case _:
-            print("Program stopped!")
 
+# The below function starts the program if the user chooses option A
+def start_prg():
+    usin("Enter a Number to start registering city: ")
+
+# Prints the list of city if the user chooses option B
+def print_city():
+    print(dic_cities())
+
+# would allow the user to delete city if the user chooses opiton C
 def del_city():
-    ctd = usin()
-    for key in cities.keys():
-        if key == ctd:
-            break
-    del cities[ctd]
-    store_city()
-    bcity()
-        
-# usin takes user input
+    usin("Enter a Number corresponding to the city you want to be deleted or removed: ")
 
-def usin():
-    in_put = input("Enter a number: ").strip()
-    return in_put
+# this function takes user input from any option selected and gives the desired output 
+def usin(A):
+    user_input = input(f"{A}")
+    print(add_city_to_cities(user_input)) # Defining this function to add new cities, for now i am going to keep it simple..
 
-# loop ofcourse loops the code
+# The function now adds the cities and their numbers but we want it to be repeptivie, that's out next goal.
+def add_city_to_cities(num):
+    cities = dic_cities()
+    cities[num] = "Amritsar"
+    return cities
 
-def loop():
-    while True:
-        city_city()
-        a = usin()
-        if a != "0":
-            usin_chty(a)
-        else:
-            ask_user()
-
-def city_city():
-    global cities
-    for key, value in cities.items():
-        if isinstance(key, str):
-            key = int(key)
-            cities1[key] = value
-
-    cities = cities1
-
-def usin_chty(b):
-    if isinstance(b, str) and b.isdigit():
-        con_ty(b)
-    else:
-        print("Error!")
-
-def con_ty(c):
-        c = int(c)
-        display(c)
-
-def display(d):
-    if d in cities:
-        print(cities[d], "is registered and assigned the number", str(d))
-    else:
-        print("No city is registered at this number:", str(d), "\nTo register your city, Please follow the below instructions.")
-        reg_city()          
-
-def reg_city():
-    e = chemcities()
-    f = ask_city()
-    if cfdp(f) == False:
-        cities[e + 1] = f
-        print(cities)
-        store_city()
-
-def ask_city():
-    h = input("Enter a city to be registered: ").strip().title()
-    return h
-
-# Checks emptiness of cities and if it is not empty it registers city normally...
-
-def chemcities():
-    g = len(cities)
-    if g >= 0:
-        return g
-
-def cfdp(k):
-    try:
-        for i, j in cities.items():
-            if j == k:
-                print(f"The city {k} is already registered and assigned the number {i}")
-                break
-        return True if j == k else False 
-    except UnboundLocalError:
-        return False
-
-def store_city():
-    with open("cities.json", "w") as city:
-        json.dump(cities, city)
-
-bcity()
+if __name__ == "__main__":
+    main()
